@@ -3,7 +3,7 @@
 Full discounted cash flow valuation for Target Corporation (TGT), continuing
 the finance portfolio track started in
 [ratio-analysis](../ratio-analysis). Deliverable is a polished, live-formula
-Excel workbook rather than a Python-computed report — the DCF is only
+Excel workbook rather than a Python-computed report. The DCF is only
 credible if changing an assumption (WACC, growth rate) flows through every
 downstream tab automatically, the way a real analyst's model works.
 

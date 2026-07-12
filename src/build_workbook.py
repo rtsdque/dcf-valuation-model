@@ -75,7 +75,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     # =========================================================== ASSUMPTIONS
     ws = workbook.add_worksheet("Assumptions")
-    ws.write(0, 0, f"{TICKER} DCF — Assumptions (all editable inputs live here)", title_fmt)
+    ws.write(0, 0, f"{TICKER} DCF: Assumptions (all editable inputs live here)", title_fmt)
     ws.write(1, 0, "Every formula in this workbook traces back to a cell on this tab", subtitle_fmt)
 
     ws.write(3, 0, "Historical Base (FY0)", label_fmt)
@@ -151,7 +151,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     # ======================================================= OPERATING MODEL
     ws = workbook.add_worksheet("OperatingModel")
-    ws.write(0, 0, f"{TICKER} DCF — Operating Model (5-Year Unlevered FCF Build)", title_fmt)
+    ws.write(0, 0, f"{TICKER} DCF: Operating Model (5-Year Unlevered FCF Build)", title_fmt)
     ws.write_row(3, 1, ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"], header_fmt)
 
     REVENUE_ROW, MARGIN_ROW, EBIT_ROW, NOPAT_ROW = 4, 5, 6, 7
@@ -202,7 +202,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     # ================================================================= WACC
     ws = workbook.add_worksheet("WACC")
-    ws.write(0, 0, f"{TICKER} DCF — WACC", title_fmt)
+    ws.write(0, 0, f"{TICKER} DCF: WACC", title_fmt)
     ws.write(2, 0, "Cost of Equity (CAPM)")
     ws.write_formula(2, 1, f"={RF}+{BETA}*{ERP}", pct_fmt)
     COE = ref("WACC", 2, 1)
@@ -226,7 +226,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     # ================================================================== DCF
     ws = workbook.add_worksheet("DCF")
-    ws.write(0, 0, f"{TICKER} DCF — Discounting & Implied Share Price", title_fmt)
+    ws.write(0, 0, f"{TICKER} DCF: Discounting & Implied Share Price", title_fmt)
     ws.write_row(3, 1, ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"], header_fmt)
     ws.write(4, 0, "Unlevered FCF")
     ws.write(5, 0, "Discount Factor")
@@ -280,9 +280,9 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     ws.write(25, 0, "Current Market Price")
     ws.write_formula(25, 1, f"={MKT_PRICE}", price_fmt)
-    ws.write(26, 0, "Gap vs. Market — Gordon Growth")
+    ws.write(26, 0, "Gap vs. Market (Gordon Growth)")
     ws.write_formula(26, 1, f"={PRICE_GG}/{MKT_PRICE}-1", pct_fmt)
-    ws.write(27, 0, "Gap vs. Market — Exit Multiple")
+    ws.write(27, 0, "Gap vs. Market (Exit Multiple)")
     ws.write_formula(27, 1, f"={PRICE_EXIT}/{MKT_PRICE}-1", pct_fmt)
 
     ws.set_column(0, 0, 30)
@@ -290,7 +290,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     # ========================================================= SENSITIVITY
     ws = workbook.add_worksheet("Sensitivity")
-    ws.write(0, 0, f"{TICKER} DCF — Sensitivity Analysis", title_fmt)
+    ws.write(0, 0, f"{TICKER} DCF: Sensitivity Analysis", title_fmt)
     ws.write(1, 0, "Each cell is a live formula (xlsxwriter can't create a native Excel Data Table), so every value below recalculates if the Assumptions tab changes", subtitle_fmt)
 
     ws.write(3, 0, "Gordon Growth: WACC (rows) x Terminal Growth Rate (cols)", label_fmt)
@@ -334,7 +334,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
 
     # ========================================================= FOOTBALLFIELD
     ws = workbook.add_worksheet("FootballField")
-    ws.write(0, 0, f"{TICKER} — Combined Valuation Football Field", title_fmt)
+    ws.write(0, 0, f"{TICKER}: Combined Valuation Football Field", title_fmt)
     ws.write(1, 0, "DCF ranges are live (min/max of the Sensitivity tab grids); comps ranges are static values carried over from the ratio-analysis project", subtitle_fmt)
 
     ws.write_row(3, 0, ["Method", "Low", "Range (High-Low)", "High"], header_fmt)
@@ -377,7 +377,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
         "values": ["FootballField", 4, 2, data_end, 2],
         "fill": {"color": "#0F6B5C"},
     })
-    chart.set_title({"name": f"{TICKER} — DCF vs. Trading Comps Implied Valuation Range"})
+    chart.set_title({"name": f"{TICKER}: DCF vs. Trading Comps Implied Valuation Range"})
     chart.set_legend({"position": "none"})
     chart.set_size({"width": 560, "height": 320})
     ws.insert_chart(3, 5, chart)
