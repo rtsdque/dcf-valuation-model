@@ -147,7 +147,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
     MKT_PRICE = ref("Assumptions", 33, 1)
 
     ws.set_column(0, 0, 34)
-    ws.set_column(1, 5, 13)
+    ws.set_column(1, 5, 18)
 
     # ======================================================= OPERATING MODEL
     ws = workbook.add_worksheet("OperatingModel")
@@ -194,7 +194,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
         ws.write_formula(EBITDA_ROW, col, f"={ebit_cell}+{da_cell}", money_fmt)
 
     ws.set_column(0, 0, 26)
-    ws.set_column(1, 5, 15)
+    ws.set_column(1, 5, 18)
 
     FCF_CELLS = [ref("OperatingModel", FCF_ROW, c) for c in range(1, 6)]
     FCF5 = FCF_CELLS[4]
@@ -286,7 +286,7 @@ def build_workbook(path: str = "output/dcf_valuation.xlsx"):
     ws.write_formula(27, 1, f"={PRICE_EXIT}/{MKT_PRICE}-1", pct_fmt)
 
     ws.set_column(0, 0, 30)
-    ws.set_column(1, 5, 15)
+    ws.set_column(1, 5, 18)
 
     # ========================================================= SENSITIVITY
     ws = workbook.add_worksheet("Sensitivity")
